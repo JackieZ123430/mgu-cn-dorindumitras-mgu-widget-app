@@ -1,5 +1,7 @@
 # MGU widget app
 
+<img src="apps/dorin_mguhome/icon.png" alt="MGU widget app icon" width="112">
+
 Launch installed MGU Store apps from the iDrive 7 Home widget picker. Each widget on Home keeps its own assigned app. Developed by Dorin Dumitras.
 
 ## Installation
