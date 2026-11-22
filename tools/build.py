@@ -93,7 +93,7 @@ def main():
         for f in sorted((OUT/'mgu-repo').rglob('*')):
             if f.is_file():
                 item=zipfile.ZipInfo(str(f.relative_to(OUT)),(2026,11,18,0,0,0));item.compress_type=zipfile.ZIP_DEFLATED;archive.writestr(item,f.read_bytes())
-        for name,data in [('INCEPE-AICI.txt',(ROOT/'TEST-PE-MGU.md').read_bytes()),
+        for name,data in [('START-HERE.txt',(ROOT/'USB-TEST.md').read_bytes()),
                           ('MGU-widget-app-0.2.9-source.zip',(OUT/'MGU-widget-app-0.2.9-source.zip').read_bytes())]:
             item=zipfile.ZipInfo(name,(2026,11,18,0,0,0));item.compress_type=zipfile.ZIP_DEFLATED;archive.writestr(item,data)
     print(OUT/'MGU-widget-app-0.2.9-Test-Stick.zip')

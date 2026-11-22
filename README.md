@@ -1,192 +1,68 @@
 # MGU widget app
 
-Lansează aplicațiile instalate din MGU Store prin widgeturi din selectorul Home al iDrive 7. Fiecare widget își păstrează propria aplicație. Dezvoltat de Dorin Dumitras.
+Launch installed MGU Store apps from the iDrive 7 Home widget picker. Each widget on Home keeps its own assigned app. Developed by Dorin Dumitras.
 
-## Instalare
+## Installation
 
-În MGU Store, adaugă sursa GitHub `dorindumitras/mgu-widget-app` și alege canalul **Releases**. Dacă folosești o sursă URL, adaugă [catalogul MGU Store](https://github.com/dorindumitras/mgu-widget-app/releases/download/catalog/catalog.json).
+Add `dorindumitras/mgu-widget-app` as a GitHub source in MGU Store and select **Releases**. You can also add the [MGU Store catalog](https://github.com/dorindumitras/mgu-widget-app/releases/download/catalog/catalog.json) as a URL source.
 
-Instalează **MGU widget app**. Catalogul declară dependențele **MGU widget app Service** și **mgu-deploy**. Deschide aplicația, actualizează lista și alege aplicația dorită în selectorul de widgeturi Home.
+Install **MGU widget app**. The catalog declares **MGU widget app Service** and **mgu-deploy** as dependencies. Open the app, refresh the list, then choose an app in the BMW Home widget picker.
 
-[Kit USB și pachete 0.2.9](https://github.com/dorindumitras/mgu-widget-app/releases/tag/v0.2.9) · [Instrucțiuni USB](TEST-PE-MGU.md)
+[Version 0.2.9 packages and USB kit](https://github.com/dorindumitras/mgu-widget-app/releases/tag/v0.2.9) · [USB installation and testing](USB-TEST.md)
 
-## Compatibilitate 0.2.9
+## Compatibility
 
-Aceasta este o versiune de test pentru **iDrive 7**, verificată pe un BMW G01. Lansarea este activată pentru profilul MainApp verificat. Un profil diferit produce `UNIT_PROFILE_CHANGED`. Seats 1.6.3 se închide la lansarea din widget, iar Hărți pe bord 0.6.12 pornește intermitent. Pentru aceste versiuni, aplicațiile pot fi deschise direct din **Toate aplicațiile**.
+Version 0.2.9 is a test release for **iDrive 7**, validated on a BMW G01. The launch worker checks for the verified MainApp profile. Other profiles return `UNIT_PROFILE_CHANGED` and need separate testing after a firmware update.
 
-## English
+Seats 1.6.3 closed in both widget launch tests on the G01. Maps on cluster 0.6.12 launches intermittently. Open those versions directly from **All apps**.
 
-Add **dorindumitras/mgu-widget-app** to MGU Store on the **Releases** channel and install **MGU widget app**. This is a test release for the verified iDrive 7 MainApp profile. Seats 1.6.3 closes during a widget launch. Maps on cluster 0.6.12 launches intermittently. Open those versions directly from **All apps**.
+## Widget behavior
 
-## Implementare
+MGU widget app adds separate entries to the original BMW widget picker. The service reads MainApp's current registry and selects local Store apps with one public entry point. It supports unnamed entries and resolves the current entry UUID when you tap a widget. Eligible apps can appear after installation or an update without updating MGU widget app. The app periodically synchronizes the catalog and shows the synchronization status.
 
-MGU widget app adaugă intrări separate pentru aplicațiile din Store în selectorul
-original BMW al conținutului unui widget. Fiecare plasare pe Home are propria
-alegere, păstrată de BMW.
+The 64 reserved components have stable UUIDs. App-to-component assignments are written atomically and synchronized to disk in `/var/opt/dorin-mgu-home/state/providers.json`. An app that is removed keeps its reserved ID and appears unavailable. Assigned IDs are never reused for another app.
 
-Aplicațiile cu widget propriu rămân în selector prin integrarea lor existentă.
-Pentru celelalte, MGU widget app oferă numele, pictograma și deschiderea aplicației.
-Nu modifică pachetele aplicațiilor țintă și nu pretinde că oferă datele lor live.
-Aplicația MGU widget app are numai un ecran de sincronizare și stare.
+Apps with native BMW widgets continue to appear through their own integration. If an app gains a native widget after MGU widget app allocated it a component, the existing component keeps its placement and uses the suffix “MGU widget app”.
 
-## Ce este verificat
+The widget shows the app's name, icon and a short description. When available, it shows saved results such as Warm-Up's cold starts, G-Force's peak reading, Virtual Dyno's last power and torque result, Brake Test's last stopping distance or Fault Scanner's last recorded fault count. Titles and images are retained across Home events. The widget updates cells when their content changes and redraws the large image when the icon changes or a new instance needs it.
 
-Proba nativă pe unitate a identificat cauza versiunilor 0.2.0–0.2.2:
-proprietatea Enabled nu este acceptată de StartWidget și face initialize să
-returneze INAVLID_PARAMETER, cu starea ERROR. Visible=0 și Visible=1 sunt
-acceptate. Definiția cu 64 de componente fără Enabled se încarcă. Versiunea
-0.2.3 a eliminat Enabled din XML, JSON și actualizările live, inclusiv din
-metadatele vechi. ID-urile și verificarea disponibilității la apăsare se păstrează.
-
-Testul vizual 0.2.3 a arătat că Visible nu ascunde intrările din selector.
-Din 0.2.4, sloturile nealocate rămân fără celulele Widget, SelectionName
-și SelectionIcon. Acestea se publică numai pentru aplicații alocate, cu ID-uri
-stabile. Sunt acceptate și entry point-uri unice fără nume, cu private omis
-sau null; cele marcate explicit private rămân excluse. UUID-ul lor este citit
-din nou la fiecare lansare, inclusiv după actualizarea aplicației țintă.
-
-Citirea MainApp de pe unitatea utilizatorului confirmă enumerarea mai multor
-componente StartWidget și rutarea evenimentelor după componentId și spawnId.
-Metoda AppStart urmată de openState a fost confirmată fizic cu Ambient Drive.
-Testele locale verifică două widgeturi cu același spawnId în componente diferite,
-asocierea separată, actualizarea metadatelor și păstrarea ID-urilor după restart.
-
-Pe 0.2.4, utilizatorul a confirmat apariția tuturor aplicațiilor instalate în
-selector. Pe 0.2.5, RideTube s-a deschis în 4,1 secunde și în 0,75 secunde
-la reapăsare. Citirile aplicației pot expira temporar și sunt repetate
-în intervalul de confirmare. Comanda de deschidere se trimite o singură dată.
-Rezultatul verifică UUID-ul aplicației și cere ca aceasta să rămână în
-prim-plan cel puțin 800 ms. În testul Seats 1.6.3, iDrive a cerut oprirea
-aplicației imediat după pornirea din widget. Dacă aplicația dispare în
-acest interval, widgetul indică deschiderea din „Toate aplicațiile”.
-
-Versiunea 0.2.9 mută descoperirea interfețelor RHMI în grupuri de maximum
-opt operații simultane. Interfețele sunt pregătite înainte de cererea
-de pornire. Se păstrează verificarea UUID-ului, intrarea aplicației și
-intervalul de 800 ms. Jurnalul separă timpul de pregătire a serviciului,
-confirmarea pornirii de către aplicație și prima apariție în prim-plan.
-Numele și pictograma sunt actualizate. Identificatorii de instalare și
-de widget rămân aceiași pentru a păstra asocierile la actualizare.
-
-## Instalare de test
-
-Urmează TEST-PE-MGU.md. Copiază mgu-repo din arhiva de test în rădăcina stickului.
-MGU Store citește offline aplicația și serviciul ei, ambele la versiunea 0.2.9.
-Nu este necesar să actualizezi aplicațiile țintă. Sursa USB folosește identitatea
-github:dorindumitras/mgu-widget-app, cu instalare offline prin USB.
-
-## Actualizări și identificatori
-
-Serviciul consultă registrul curent MainApp, nu directoarele vechi rămase pe disc.
-Include aplicațiile marcate de Store mguLocalOnly, cu o singură intrare publică,
-numită sau fără nume (cheie internă @single).
-Citește numele tradus al aplicației în limba iDrive, cu fallback en_GB.
-MGU widget app pornește în fundal și sincronizează periodic aplicațiile eligibile,
-chiar dacă niciun widget MGU widget app nu este plasat pe ecran. La apăsare,
-serviciul rezolvă direct slotul și intrarea publică curentă. La a doua
-lansare poate folosi instanța RHMI din lansarea anterioară după ce îi verifică
-UUID-ul. Dacă instanța s-a schimbat, o caută din nou.
-
-Există 64 de definiții rezervate în propriul pachet. Fiecare primește un UUID
-stabil; asocierea appId–componentId se păstrează atomic și cu fsync în
-/var/opt/dorin-mgu-home/state/providers.json, separat de fișierele versiunii.
-Un ID alocat nu este refolosit pentru altă aplicație după dezinstalare. Dacă
-aplicația lipsește temporar sau este dezinstalată, intrarea rămâne rezervată și
-indisponibilă. Nu deschide în locul ei o altă aplicație.
-
-Aplicațiile care au deja widget propriu nu primesc o copie la prima sincronizare.
-Dacă o aplicație primește widget propriu într-un update ulterior, proxy-ul deja
-alocat rămâne cu sufixul (MGU widget app), pentru păstrarea plasărilor existente.
-
-## Serviciu și resurse
-
-Serviciul rulează ca root pentru registrul MainApp și pentru interfețele de
-lansare verificate. Socketul aparține UID-ului MGU widget app, cu mod 0600 într-un
-director root 0711. UID-ul este regăsit după instalare și actualizare.
-Serviciul scrie numai propriile asocieri și propriile resurse RHMI MGU widget app.
-Actualizarea lor live este făcută de aplicație prin SDK. Datele aplicațiilor
-țintă și MainApp rămân citite, fără modificări.
-
-Worker-ul de lansare are un watchdog de 45 secunde și este restrâns la amprenta
-MainApp din citirea verificată. Un MainApp schimbat produce UNIT_PROFILE_CHANGED.
-Suportul altor versiuni ID7 trebuie verificat separat. Nu sunt incluse SDK BMW,
-librării native, chei private, capturi sau artwork OEM.
-
-Textele MGU widget app sunt românești pentru ro_RO și englezești pentru celelalte limbi.
-Pictogramele PNG RGB/RGBA la 8 biți pot fi desenate în widgetul mare. Alte formate
-folosesc ilustrația proprie; selectorul nativ primește în continuare PNG-ul original.
-
-## Construire și teste
-
-python3 tools/build.py generează pachetele, catalogul USB și sursa completă,
-fără SDK pe calculator. MGU Store furnizează SDK-ul existent pe unitate.
-python3 tools/test.py rulează cincisprezece suite locale, cu API-uri native simulate.
-Numai testul IPC creează un socket temporar local. Nu execută operații pe MGU.
-
-Licență MIT. Proveniența kitului este în NOTICE și LICENSE.kit.
-
-## Corecția de pornire 0.2.1
-
-Jurnalul de pe mașină a confirmat că Node 8 respinge GID -1 în chownSync.
-Socketul primește acum grupul primar real al serviciului, root în unitatea
-instalată. Rămâne privat, cu mod 0600 și proprietar UID-ul aplicației MGU widget app.
-Testul IPC impune explicit validarea strictă UID/GID observată pe unitate.
-
-La actualizarea unei instalări 0.2.0 care a încercat deja să deschidă socketul,
-hook-ul de recuperare pornește numai propriul serviciu, dacă acesta este oprit.
-Citește ca text semnătura defectului din versiunea veche și verifică socketul
-root existent; nu execută versiunea veche. O instalare nouă păstrează politica
-normală a installerului pentru recmgr și eventuala pornire la următorul boot.
-Identificatorii furnizorilor și metoda de deschidere a aplicațiilor sunt păstrate.
-
-## Afișarea în widget
-
-Titlul și imaginea sunt păstrate între evenimentele Home. Se actualizează
-doar celulele al căror conținut s-a schimbat. În widgeturile mari, imaginea
-se publică când se schimbă pictograma sau este necesară o instanță nouă.
-
-În locul versiunii, widgetul afișează un rezultat salvat când este disponibil.
-Adaptorii includ numărul de porniri la rece (Warm-Up), recordul g (G-Force),
-ultimul rezultat de putere și cuplu (Dyno), ultima distanță de frânare
-(Brake Test) și numărul de coduri la ultima scanare reală (Fault Scanner).
-Pentru celelalte aplicații, widgetul afișează o descriere scurtă.
-
-O aplicație nouă poate publica date prin `mguHomeWidget` în package.json.
-`summary` acceptă text sau un obiect cu chei de limbă, de exemplu `ro_RO`
-și `en_GB`. Pentru valori care se schimbă, aplicația poate seta
-`snapshot: true` și scrie atomic `data/mgu-home-widget.json` în propriul
-director de date. Fișierul are maximum 4096 de octeți și următorul format.
+An app can publish a short description through `mguHomeWidget.summary` in `package.json`. The field accepts a string or an object keyed by language, such as `en_GB` and `ro_RO`. For changing values, set `mguHomeWidget.snapshot` to `true` and atomically write `data/mgu-home-widget.json` in the app's data directory. The file is limited to 4096 bytes.
 
 ```js
-{ schema: 1, expiresAt: Date.now() + 60000, text: { ro_RO: '12 unitati', en_GB: '12 units' } }
+{ schema: 1, expiresAt: Date.now() + 60000, text: { en_GB: '12 units', ro_RO: '12 unități' } }
 ```
 
-Până la expirare, MGU widget app preia textul la sincronizarea periodică. O valoare
-expirată revine la descriere. O aplicație cu widget BMW propriu poate afișa
-în continuare datele live prin widgetul său.
+MGU widget app reads the snapshot during periodic synchronization and shows the description once the snapshot expires. Apps with their own BMW widgets can continue to display live data through those widgets.
 
-## Legătura cu SDK-ul
+## Launch and service
 
-Interfața HMI cere SelectionName în format Asset. Definițiile și actualizările
-folosesc acum StringId cu chei predefinite pentru fiecare furnizor. SDK-ul le
-rezolvă la handle-uri stabile; actualizarea numelui modifică textul din bundle,
-fără să înlocuiască identitatea resursei. Toate limbile conțin cele 64 de chei.
+The launch worker requests the app through AppStart, checks its UUID and mapped entry state, then confirms at least 800 ms in the foreground. It retries temporary read timeouts within the confirmation window and sends the open command once. If the app goes away during that interval, the widget directs the user to **All apps**. On a repeat launch, the worker can reuse the previous RHMI instance after verifying its UUID.
 
-SDK 26.23.1 de pe unitate expune createStartWidgetRhmiApplication. Adaptorul
-recunoaște această metodă publică și varianta veche cu underscore. Se instalează
-înainte de pornirea SDK, preia SEND_EVENTS și redă o singură dată evenimentele
-inițiale. MainApp rămâne sursa evenimentelor widgeturilor, cu rutare separată
-pentru componentId și spawnId. Notificările generale precum RESTORE_HMI rămân
-la SDK. SDK-ul BMW nu este modificat, copiat sau inclus în pachet.
+Version 0.2.9 prepares RHMI interfaces in groups of up to eight before sending the start request. Its diagnostics record when discovery finished, when startup was acknowledged and when the app first appeared in the foreground.
 
-Pictogramele de selecție păstrează ResourceId-ul stabil; helperul actualizează
-numai propriul fișier PNG al furnizorului. Imaginea widgetului plasat se desenează
-separat și poate afișa pictograma originală. Cache-ul de pictograme la un update
-al aplicației țintă rămâne de verificat fizic.
+The service runs as root to read the MainApp registry and use the verified launch interfaces. Its Unix socket belongs to the installed app UID and uses mode 0600 inside a root-owned directory with mode 0711. The service writes its own assignments and RHMI resources. The app updates its widgets through the installed BMW SDK. The worker has a 45-second watchdog and checks the MainApp fingerprint before launching.
 
-Starea afișează distinct aplicațiile pregătite, legătura cu widgeturile și
-trimiterea definițiilor. O trimitere confirmată de API nu este declarată drept
-confirmare vizuală a selectorului. Textele de stare folosesc StringId-uri native,
-în limba iDrive, inclusiv când API-ul SDK pentru citirea limbii diferă.
+## Build and test
 
-După o actualizare de firmware, testul de lansare trebuie repetat pe mașină.
+Run the following commands from the repository root.
+
+```sh
+python3 tools/build.py
+python3 tools/test.py
+```
+
+The build produces the app and service packages, USB catalog and source archive. The USB catalog uses the same source identity as GitHub Releases. The app package links the SDK provided by MGU Store on the unit. The BMW SDK and native libraries are supplied by the unit.
+
+The fifteen local test suites simulate the native interfaces. The IPC suite uses a temporary Unix socket. On-unit testing is described in [USB installation and testing](USB-TEST.md).
+
+MGU widget app uses Romanian text for `ro_RO` and English text for other locales. The large widget can draw 8-bit RGB or RGBA PNG icons. The picker retains the app's original selection icon.
+
+## Implementation notes
+
+- Versions 0.2.0–0.2.2 sent an `Enabled` property that this StartWidget service rejects. Version 0.2.3 removed it from XML, JSON, live updates and saved metadata. Version 0.2.4 also stopped publishing `Widget`, `SelectionName` and `SelectionIcon` for empty slots, since `Visible=0` alone left them in the picker.
+- Picker names use StringIds backed by stable resources. All supported language bundles include keys for the 64 slots. Icon updates keep their existing ResourceIds and update only the provider's own PNG resource. The large widget image is drawn separately. Icon caching after a target app update still needs visual verification.
+- The widget adapter supports the public `createStartWidgetRhmiApplication` API from the tested SDK 26.23.1 and the older underscored variant. It handles the initial `SEND_EVENTS` once and routes events using both `componentId` and `spawnId`. The SDK continues handling general notifications such as `RESTORE_HMI`.
+- The status screen reports catalog preparation, the BMW widget connection and delivery of the widget definitions. An API acknowledgement confirms delivery. Appearance in the picker is checked on the screen.
+- Version 0.2.1 corrected a Node 8 UID/GID error from version 0.2.0. The upgrade hook recognizes that specific prior failure and starts the existing app's own service if needed. New installs follow the installer lifecycle.
+
+The project uses the MIT license. See [NOTICE](NOTICE) and [LICENSE.kit](LICENSE.kit) for the bundled kit's attribution and license.

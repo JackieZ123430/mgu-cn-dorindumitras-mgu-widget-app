@@ -6,7 +6,7 @@
       "kind": "tool",
       "title": "MGU widget app Service",
       "version": "0.2.9",
-      "description": "Înregistrează și menține intrările independente MGU widget app pentru selectorul BMW. Prototip de test.",
+      "description": "Maintains separate MGU Store app entries in the BMW Home widget picker. Test release.",
       "author": "Dorin Dumitras",
       "mguHmi": [
         "ID7"
@@ -29,7 +29,7 @@
       "kind": "app",
       "title": "MGU widget app",
       "version": "0.2.9",
-      "description": "Intrări separate pentru aplicațiile din Store în selectorul original BMW de widgeturi. Fiecare widget păstrează propria aplicație. Prototip de test pentru unitatea verificată.",
+      "description": "Launch installed Store apps from separate iDrive 7 Home widgets. Each widget keeps its own app assignment. Test release for the verified MainApp profile.",
       "author": "Dorin Dumitras",
       "mguHmi": [
         "ID7"
