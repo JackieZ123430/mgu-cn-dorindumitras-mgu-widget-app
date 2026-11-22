@@ -4,11 +4,11 @@ Lansează aplicațiile instalate din MGU Store prin widgeturi din selectorul Hom
 
 ## Instalare
 
-În MGU Store, adaugă sursa GitHub `dorindumitras/mgu-home` și alege canalul **Releases**. Dacă folosești o sursă URL, adaugă [catalogul MGU Store](https://github.com/dorindumitras/mgu-home/releases/download/catalog/catalog.json).
+În MGU Store, adaugă sursa GitHub `dorindumitras/mgu-widget-app` și alege canalul **Releases**. Dacă folosești o sursă URL, adaugă [catalogul MGU Store](https://github.com/dorindumitras/mgu-widget-app/releases/download/catalog/catalog.json).
 
 Instalează **MGU widget app**. Catalogul declară dependențele **MGU widget app Service** și **mgu-deploy**. Deschide aplicația, actualizează lista și alege aplicația dorită în selectorul de widgeturi Home.
 
-[Kit USB și pachete 0.2.9](https://github.com/dorindumitras/mgu-home/releases/tag/v0.2.9) · [Instrucțiuni USB](TEST-PE-MGU.md)
+[Kit USB și pachete 0.2.9](https://github.com/dorindumitras/mgu-widget-app/releases/tag/v0.2.9) · [Instrucțiuni USB](TEST-PE-MGU.md)
 
 ## Compatibilitate 0.2.9
 
@@ -16,7 +16,7 @@ Aceasta este o versiune de test pentru **iDrive 7**, verificată pe un BMW G01. 
 
 ## English
 
-Add **dorindumitras/mgu-home** to MGU Store on the **Releases** channel and install **MGU widget app**. This is a test release for the verified iDrive 7 MainApp profile. Seats 1.6.3 closes during a widget launch. Maps on cluster 0.6.12 launches intermittently. Open those versions directly from **All apps**.
+Add **dorindumitras/mgu-widget-app** to MGU Store on the **Releases** channel and install **MGU widget app**. This is a test release for the verified iDrive 7 MainApp profile. Seats 1.6.3 closes during a widget launch. Maps on cluster 0.6.12 launches intermittently. Open those versions directly from **All apps**.
 
 ## Implementare
 
@@ -73,7 +73,7 @@ de widget rămân aceiași pentru a păstra asocierile la actualizare.
 Urmează TEST-PE-MGU.md. Copiază mgu-repo din arhiva de test în rădăcina stickului.
 MGU Store citește offline aplicația și serviciul ei, ambele la versiunea 0.2.9.
 Nu este necesar să actualizezi aplicațiile țintă. Sursa USB folosește identitatea
-github:dorindumitras/mgu-home, cu instalare offline prin USB.
+github:dorindumitras/mgu-widget-app, cu instalare offline prin USB.
 
 ## Actualizări și identificatori
 

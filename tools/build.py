@@ -80,7 +80,7 @@ def main():
             description=description,author='Dorin Dumitras',mguHmi=['ID7'],uninstallable=True,requires=requires,
             icon='mgu-home.png',iconSha256=sha(icon.read_bytes()),artifact=dict(name=artifact.name,url=artifact.name,size=len(data),sha256=sha(data))))
     (USB/'catalog.json').write_text(json.dumps(dict(schema=2,components=components),ensure_ascii=False,indent=2)+'\n')
-    (USB/'mgu-copy.json').write_text(json.dumps({'copyOf':'github:dorindumitras/mgu-home'})+'\n')
+    (USB/'mgu-copy.json').write_text(json.dumps({'copyOf':'github:dorindumitras/mgu-widget-app'})+'\n')
     files=[]
     for f in sorted(ROOT.rglob('*')):
         rel=f.relative_to(ROOT)
