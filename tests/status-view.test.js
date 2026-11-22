@@ -1,0 +1,12 @@
+'use strict';
+var assert=require('assert'),view=require('../apps/dorin_mguhome/status-view').view;
+var s={count:11,nativeCount:3,submittedCount:0,widgetConnection:false,sdkSupported:false};
+assert.strictEqual(view(s).prepared,'SID_MH_PREPARED_11');assert.strictEqual(view(s).status,'SID_MH_SDK_UNAVAILABLE');
+s.sdkSupported=true;assert.strictEqual(view(s).status,'SID_MH_WIDGET_WAITING');
+s.widgetConnection=true;assert.strictEqual(view(s).status,'SID_MH_WIDGET_WAITING');
+s.submittedCount=11;assert.strictEqual(view(s).status,'SID_MH_WIDGET_SENT');
+s.publicationError='refused';assert.strictEqual(view(s).status,'SID_MH_WIDGET_SEND_ERROR');
+s.error='offline';assert.strictEqual(view(s).status,'SID_MH_SERVICE_UNAVAILABLE');
+var table=require('../dist/dorin_mguhome/source/rhmiData/variantGroups/Common/texts/ro_RO.json');
+assert.strictEqual(table.SID_MH_PREPARED_11,'Aplicații pregătite: 11');assert.ok(table.SID_MH_SDK_UNAVAILABLE.indexOf('SDK-ul')===0);
+console.log('PASS: discovery is distinct from widget connection/submission; SDK and flush errors reported; native Romanian StringIds resolve independently of SDK language lookup');

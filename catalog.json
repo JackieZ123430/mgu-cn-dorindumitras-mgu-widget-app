@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "id": "dorin-mgu-home",
+      "kind": "tool",
+      "title": "MGU widget app Service",
+      "version": "0.2.9",
+      "description": "Înregistrează și menține intrările independente MGU widget app pentru selectorul BMW. Prototip de test.",
+      "author": "Dorin Dumitras",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "requires": {
+        "mgu-deploy": "0.7.11"
+      },
+      "icon": "https://github.com/dorindumitras/mgu-home/releases/download/v0.2.9/mgu-home.png",
+      "iconSha256": "a5b379f36c3513befcc66d789986309089feaad573bde6b8e5d367165b740c6b",
+      "artifact": {
+        "name": "dorin-mgu-home@0.2.9.tgz",
+        "url": "https://github.com/dorindumitras/mgu-home/releases/download/v0.2.9/dorin-mgu-home@0.2.9.tgz",
+        "size": 19277,
+        "sha256": "db72cbdea0e0b3da590b55582ba131ba45c03196ede9ae5f845294806df90242"
+      }
+    },
+    {
+      "id": "dorin_mguhome",
+      "kind": "app",
+      "title": "MGU widget app",
+      "version": "0.2.9",
+      "description": "Intrări separate pentru aplicațiile din Store în selectorul original BMW de widgeturi. Fiecare widget păstrează propria aplicație. Prototip de test pentru unitatea verificată.",
+      "author": "Dorin Dumitras",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "requires": {
+        "mgu-deploy": "0.7.11",
+        "dorin-mgu-home": "0.2.9"
+      },
+      "icon": "https://github.com/dorindumitras/mgu-home/releases/download/v0.2.9/mgu-home.png",
+      "iconSha256": "a5b379f36c3513befcc66d789986309089feaad573bde6b8e5d367165b740c6b",
+      "artifact": {
+        "name": "dorin_mguhome@0.2.9.tgz",
+        "url": "https://github.com/dorindumitras/mgu-home/releases/download/v0.2.9/dorin_mguhome@0.2.9.tgz",
+        "size": 832326,
+        "sha256": "a3bc16424edb62a36fc44f1850e1f718e0717b3fdd667081be1d611ef7bdf01c"
+      }
+    }
+  ]
+}

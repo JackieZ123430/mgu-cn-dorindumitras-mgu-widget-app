@@ -1,0 +1,21 @@
+[Unit]
+Description=MGU Home application launcher
+RequiresMountsFor=/var/opt
+After=oapcontroller.service
+PartOf=oapcontroller.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/var/opt/dorin-mgu-home/current
+ExecStart=/usr/bin/node /var/opt/dorin-mgu-home/current/bootstrap.js
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=oapcontroller.service

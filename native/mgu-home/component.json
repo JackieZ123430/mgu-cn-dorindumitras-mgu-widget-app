@@ -1,0 +1,88 @@
+{
+  "id": "dorin-mgu-home",
+  "kind": "tool",
+  "version": "0.2.9",
+  "title": "MGU widget app Service",
+  "description": "Înregistrează și menține intrările independente MGU widget app pentru selectorul BMW. Prototip de test.",
+  "mguHmi": [
+    "ID7"
+  ],
+  "requires": {
+    "mgu-deploy": "0.7.11"
+  },
+  "files": [
+    {
+      "path": "providers.js",
+      "mode": "0644"
+    },
+    {
+      "path": "details.js",
+      "mode": "0644"
+    },
+    {
+      "path": "bootstrap.js",
+      "mode": "0644"
+    },
+    {
+      "path": "bridge.js",
+      "mode": "0644"
+    },
+    {
+      "path": "client.js",
+      "mode": "0644"
+    },
+    {
+      "path": "server.js",
+      "mode": "0644"
+    },
+    {
+      "path": "src/native-launch.js",
+      "mode": "0644"
+    },
+    {
+      "path": "src/registry.js",
+      "mode": "0644"
+    },
+    {
+      "path": "src/targets.js",
+      "mode": "0644"
+    },
+    {
+      "path": "worker-parent.js",
+      "mode": "0644"
+    },
+    {
+      "path": "worker.js",
+      "mode": "0644"
+    },
+    {
+      "path": "recover-startup.js",
+      "mode": "0644"
+    }
+  ],
+  "units": [
+    {
+      "name": "dorin-mgu-home.service"
+    }
+  ],
+  "enable": [
+    {
+      "unit": "dorin-mgu-home.service",
+      "target": "oapcontroller.service"
+    }
+  ],
+  "recmgr": [
+    "dorin-mgu-home"
+  ],
+  "restart": [
+    "dorin-mgu-home.service"
+  ],
+  "check": [
+    "client.js",
+    "status"
+  ],
+  "activate": [
+    "node",
+    "recover-startup.js"
+  ]
+}
